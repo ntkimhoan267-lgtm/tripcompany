@@ -19,9 +19,12 @@ module.exports = {
     moitUrl: 'https://online.gov.vn/nen-tang/ee185ab6-0266-41ae-bdce-10e802083fa6',
   },
   hours: [
-    { label: 'Thứ 2 – Thứ 6', value: '08:00 – 17:00' },
-    { label: 'Thứ 7', value: '08:00 – 12:00' },
+    { label: 'Thứ 2 – Thứ 6', value: '08:00 – 11:30, 13:30 – 17:00' },
+    { label: 'Thứ 7', value: '08:00 – 11:30' },
   ],
+  // Bản ngắn (đầu trang, chân trang, Liên hệ) và bản cho Google; giữ khớp với trang Hỗ trợ trực tuyến
+  hoursShort: 'T2–T6 8:00–11:30, 13:30–17:00 · T7 8:00–11:30',
+  openingHours: ['Mo-Fr 08:00-11:30', 'Mo-Fr 13:30-17:00', 'Sa 08:00-11:30'],
   facebook: 'https://www.facebook.com/triptranslate/',
   // Gmail nhận thông báo khách mới & được chia sẻ Google Sheet. Danh sách thật nằm trong google-apps-script/Code.gs;
   // ở đây chỉ dùng để hiển thị và gửi thử bản tin.

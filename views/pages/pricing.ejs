@@ -59,6 +59,7 @@
         </ul>
         <%- include('../partials/price/countries', { rows: world }) %>
         <p class="ppanel__note"><%- icon('info') %>Chưa gồm VAT, phí VIP tại trung tâm tiếp nhận, bảo hiểm, vé máy bay và khách sạn.</p>
+        <%- include('../partials/usd-note') %>
       </section>
 
       <section class="ppanel" id="dich-thuat" role="tabpanel" aria-labelledby="tab-dich-thuat">
@@ -79,6 +80,7 @@
           <a class="btn btn--ghost btn--sm" href="/visa/e-visa">Chi tiết & Fast Track <%- icon('arrow') %></a>
         </header>
         <%- include('../partials/price/evisa') %>
+        <%- include('../partials/usd-note') %>
       </section>
 
       <section class="ppanel" id="ho-chieu" role="tabpanel" aria-labelledby="tab-ho-chieu">

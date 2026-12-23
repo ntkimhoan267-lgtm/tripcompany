@@ -68,6 +68,7 @@
           <%- include('../partials/price/options', { items: items, service: page.leadService }) %>
           <p class="ppanel__note"><%- icon('info') %><% if (page.id === 'trung-quoc') { %><%= services.chinaVisa.note %> Cần chứng nhận lãnh sự giấy tờ dùng tại Trung Quốc? Xem <a href="/dich-vu/hop-phap-hoa-lanh-su">Hợp pháp hoá lãnh sự</a>.<% } else { %>Phí có thể thay đổi theo quy định của Đại sứ quán / Lãnh sự quán tại thời điểm nộp hồ sơ.<% } %></p>
         <% } %>
+        <% if (hasUsd) { %><%- include('../partials/usd-note') %><% } %>
       </div>
 
       <% if (!isEvisa) { %>

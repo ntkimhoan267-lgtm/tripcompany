@@ -100,6 +100,7 @@
         </a>
       <% }) %>
     </div>
+    <% if (services.markets.some(function (m) { return m.from && m.from.usd != null; })) { %><%- include('../partials/usd-note') %><% } %>
 
     <a class="feature-band reveal" href="/dich-vu/dich-thuat">
       <div class="feature-band__icon"><%- icon('lang') %></div>

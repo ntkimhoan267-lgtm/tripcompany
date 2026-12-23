@@ -465,3 +465,18 @@ test('7 trang chính sách mở được, có trong sitemap; chân trang có lin
   assert.equal((await get('/img/bo-cong-thuong/da-thong-bao.png')).status, 200);
   assert.equal((await get('/chinh-sach/khong-co')).status, 404);
 });
+
+test('chú thích giá USD, giờ làm việc và câu bảo mật trên form khớp với chính sách đã công bố', async () => {
+  for (const u of ['/', '/visa', '/visa/han-quoc', '/visa/chau-au', '/visa/nuoc-khac', '/visa/e-visa', '/bang-gia']) {
+    assert.match(await text(u), /data-usd-note>.*Giá có ký hiệu \$ tính bằng USD\./, u);
+  }
+  // Visa Trung Quốc niêm yết bằng VNĐ: không có chú thích USD
+  assert.doesNotMatch(await text('/visa/trung-quoc'), /data-usd-note/);
+  for (const u of ['/', '/lien-he', '/gioi-thieu']) {
+    const html = await text(u);
+    assert.doesNotMatch(html, /8:00\s?[–-]\s?17:00|8:00\s?[–-]\s?12:00/, u);
+    assert.doesNotMatch(html, /không chia sẻ cho bên thứ ba/, u);
+    assert.match(html, /form-privacy">.*href="\/chinh-sach\/chinh-sach-bao-mat"/, u);
+  }
+  assert.match(await text('/lien-he'), /"openingHours":\["Mo-Fr 08:00-11:30","Mo-Fr 13:30-17:00","Sa 08:00-11:30"\]/);
+});

@@ -1,0 +1,2 @@
+<%# Chú thích dưới các bảng giá USD: mời khách liên hệ trực tiếp để được tư vấn đúng hồ sơ %>
+<p class="ppanel__note" data-usd-note><%- icon('info') %><span>Giá có ký hiệu $ tính bằng USD. Để được tư vấn chi tiết, đúng hồ sơ với tỉ lệ đậu cao nhất, hãy liên hệ trực tiếp TRIP: <a href="tel:<%= h.phoneTel(settings.hotline) %>"><strong><%= h.phoneDisplay(settings.hotline) %></strong></a><% if (settings.zalo) { %> hoặc <a href="https://zalo.me/<%= h.phoneTel(settings.zalo) %>" target="_blank" rel="noopener"><strong>Zalo</strong></a><% } %>.</span></p>

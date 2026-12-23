@@ -47,7 +47,7 @@
     email: s.email,
     taxID: company.taxCode,
     address: { '@type': 'PostalAddress', streetAddress: 'Phòng 406, Tầng 4, 35 Cao Thắng', addressLocality: 'Hải Châu', addressRegion: 'Đà Nẵng', addressCountry: 'VN' },
-    openingHours: ['Mo-Fr 08:00-17:00', 'Sa 08:00-12:00'],
+    openingHours: company.openingHours,
     sameAs: [s.facebook].filter(Boolean),
   }).replace(/</g, '\\u003c') %></script>
   <% (m.jsonld || []).forEach(function (j) { %><script type="application/ld+json"><%- JSON.stringify(j).replace(/</g, '\\u003c') %></script>
@@ -61,7 +61,7 @@
   <div class="container">
     <div class="topbar__info">
       <span class="topbar__hide-sm"><%- icon('pin') %> <%= company.address %></span>
-      <span><%- icon('clock') %> T2–T6 8:00–17:00 · T7 8:00–12:00</span>
+      <span><%- icon('clock') %> <%= company.hoursShort %></span>
     </div>
     <div class="topbar__info">
       <a href="tel:<%= h.phoneTel(s.hotline) %>"><%- icon('phone') %> <%= h.phoneDisplay(s.hotline) %></a>

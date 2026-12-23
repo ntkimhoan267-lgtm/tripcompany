@@ -53,7 +53,7 @@
           <li><%- icon('phone') %><span>Visa & Tour: <a href="tel:<%= h.phoneTel(s.hotline) %>"><%= h.phoneDisplay(s.hotline) %></a></span></li>
           <% if (s.hotline_translation) { %><li><%- icon('phone') %><span>Dịch thuật: <a href="tel:<%= h.phoneTel(s.hotline_translation) %>"><%= h.phoneDisplay(s.hotline_translation) %></a></span></li><% } %>
           <li><%- icon('mail') %><a href="mailto:<%= s.email %>"><%= s.email %></a></li>
-          <li><%- icon('clock') %><span>T2–T6: 8:00–17:00 · T7: 8:00–12:00</span></li>
+          <li><%- icon('clock') %><span><%= company.hoursShort.split(' · ')[0] %><br><%= company.hoursShort.split(' · ')[1] %></span></li>
         </ul>
       </div>
     </div>
@@ -185,7 +185,7 @@
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn btn--accent btn--block" type="submit">🎁 Xem giá ưu đãi</button>
         <div class="form-msg" role="status" aria-live="polite"></div>
-        <p class="form-privacy"><%- icon('shield') %> Thông tin chỉ dùng để TRIP liên hệ tư vấn, không chia sẻ cho bên thứ ba.</p>
+        <p class="form-privacy"><%- icon('shield') %> <span>Thông tin được bảo mật theo <a href="/chinh-sach/chinh-sach-bao-mat" target="_blank" rel="noopener">Chính sách bảo mật</a> của TRIP.</span></p>
       </form>
     </div>
   </div>

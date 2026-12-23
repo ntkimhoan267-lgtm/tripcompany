@@ -9,6 +9,7 @@ Website của **Công ty TNHH Dịch thuật và Dịch vụ Du lịch TRIP**. D
 - Trang Visa, Dịch thuật và các dịch vụ khác: hộ chiếu, vé máy bay, tour, thuê xe, bảo hiểm và eSIM.
 - Trang Bảng giá. Chỉ hiển thị **giá khách lẻ**, không hiển thị giá đại lý.
 - Các trang Tour, Cẩm nang (blog), Giới thiệu, Liên hệ (kèm Google Maps).
+- 7 trang chính sách `/chinh-sach/...` và logo "Đã thông báo Bộ Công Thương" ở chân trang. Nội dung nằm trong `src/data/policies/`, đúng theo hồ sơ đã nộp trên online.gov.vn.
 
 **Popup và form**
 - Popup tư vấn: khách điền họ tên, số điện thoại và dịch vụ cần tư vấn.

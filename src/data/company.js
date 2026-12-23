@@ -9,6 +9,15 @@ module.exports = {
   address: 'Phòng 406, Tầng 4, 35 Cao Thắng, Hải Châu, Đà Nẵng',
   mapQuery: '35 Cao Thắng, Hải Châu, Đà Nẵng',
   email: 'triptranslate.com@gmail.com',
+  // Thông tin pháp lý hiện ở chân trang, theo giấy đăng ký doanh nghiệp và hồ sơ trên online.gov.vn
+  legal: {
+    address: 'Số 35 Cao Thắng, Phường Hải Châu, Thành phố Đà Nẵng, Việt Nam',
+    registration: 'Đăng ký lần đầu ngày 30/01/2024, thay đổi lần thứ 2 ngày 09/04/2026 tại Phòng Doanh nghiệp và Đăng ký kinh doanh – Sở Tài chính Thành phố Đà Nẵng',
+    phone: '0935191394',
+    email: 'triptranslate.com@gmail.com',
+    // Trang xác nhận của Bộ Công Thương dành riêng cho tripdn.com (logo ở chân trang dẫn tới đây)
+    moitUrl: 'https://online.gov.vn/nen-tang/ee185ab6-0266-41ae-bdce-10e802083fa6',
+  },
   hours: [
     { label: 'Thứ 2 – Thứ 6', value: '08:00 – 17:00' },
     { label: 'Thứ 7', value: '08:00 – 12:00' },

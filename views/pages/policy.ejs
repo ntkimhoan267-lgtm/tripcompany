@@ -1,0 +1,14 @@
+<%- include('../partials/head') %>
+<%- include('../partials/page-hero', { crumbs: [{ label: policy.label }], heading: policy.title, video: false }) %>
+<section class="section policy">
+  <div class="container policy__grid">
+    <article class="prose policy__body"><%- html %></article>
+    <nav class="policy__nav" aria-labelledby="policy-nav-title">
+      <h2 id="policy-nav-title">Chính sách & hỗ trợ</h2>
+      <ul>
+        <% policies.forEach(function (p) { %><li><a href="<%= p.href %>"<% if (p.slug === policy.slug) { %> aria-current="page"<% } %>><%= p.label %></a></li><% }) %>
+      </ul>
+    </nav>
+  </div>
+</section>
+<%- include('../partials/footer') %>

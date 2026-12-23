@@ -445,3 +445,23 @@ test('ưu đãi: nhãn theo tiền tệ của trang; thẻ giá trong link có �
   for (const u of ['/dich-vu', '/dich-vu/tour', '/visa/e-visa']) assert.match(await text(u), /class="offer-bar"/, u);
   assert.match(await text('/tour/tour-bac-kinh-7n6d'), /<span class="op__unit"> \/khách<\/span>/);
 });
+
+// ---------- Chính sách & thông báo Bộ Công Thương ----------
+test('7 trang chính sách mở được, có trong sitemap; chân trang có link chính sách và logo Bộ Công Thương', async () => {
+  const policies = require('../src/data/policies');
+  assert.equal(policies.length, 7);
+  const sitemap = await text('/sitemap.xml');
+  const home = await text('/');
+  for (const p of policies) {
+    const r = await get(p.href);
+    assert.equal(r.status, 200, p.href);
+    const html = (await r.text()).replace(/\u00a0/g, ' ');
+    assert.ok(html.includes(`<h1>${p.title}`), p.href);
+    assert.match(html, /<h2>1\. /);
+    assert.ok(sitemap.includes(`${p.href}</loc>`), p.href);
+    assert.ok(home.includes(`href="${p.href}"`), p.href);
+  }
+  assert.match(home, /<a href="https:\/\/online\.gov\.vn\/nen-tang\/ee185ab6-0266-41ae-bdce-10e802083fa6"[^>]*><img src="\/img\/bo-cong-thuong\/da-thong-bao\.png"/);
+  assert.equal((await get('/img/bo-cong-thuong/da-thong-bao.png')).status, 200);
+  assert.equal((await get('/chinh-sach/khong-co')).status, 404);
+});

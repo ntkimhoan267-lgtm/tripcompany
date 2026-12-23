@@ -7,6 +7,7 @@ const db = require('../db');
 const services = require('../data/services');
 const { getServices } = require('../lib/catalog');
 const company = require('../data/company');
+const policies = require('../data/policies');
 
 const router = express.Router();
 const { buildToc, parseFaq, wordCount, htmlText, LAYOUTS } = require('../lib/toc');
@@ -246,6 +247,15 @@ router.get('/lien-he', (req, res) => {
   });
 });
 
+router.get('/chinh-sach/:slug', (req, res, next) => {
+  const policy = policies.find((p) => p.slug === req.params.slug);
+  if (!policy) return next();
+  res.render('pages/policy', {
+    meta: { title: policy.title, description: policy.description },
+    policy, html: renderMarkdown(policy.content),
+  });
+});
+
 // Huỷ nhận tin: GET chỉ hiện nút xác nhận (trình quét link trong email không tự huỷ hộ), POST mới thực hiện
 const subByToken = (t) => (typeof t === 'string' && /^[a-f0-9]{32}$/.test(t) ? db.prepare('SELECT * FROM subscribers WHERE token = ?').get(t) : null);
 
@@ -270,7 +280,8 @@ router.get('/sitemap.xml', (req, res) => {
     ...services.markets.map((m) => `/visa/${m.id}`), ...Object.keys(VISA_EXTRA).map((k) => `/visa/${k}`),
     '/dich-vu/dich-thuat', '/dich-vu/hop-phap-hoa-lanh-su',
     ...Object.keys(services.otherServices).map((s) => `/dich-vu/${s}`),
-    '/bang-gia', '/tour', '/blog', '/danh-gia', '/lien-he'];
+    '/bang-gia', '/tour', '/blog', '/danh-gia', '/lien-he',
+    ...policies.map((p) => p.href)];
   const entries = urls.map((u) => ({ u }));
   // lastmod: Google dùng để biết trang nào vừa cập nhật (ngày theo UTC, định dạng W3C)
   for (const t of publishedTours()) entries.push({ u: `/tour/${t.slug}`, mod: t.updated_at });

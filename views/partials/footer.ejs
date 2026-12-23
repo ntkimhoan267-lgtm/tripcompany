@@ -41,6 +41,12 @@
         </ul>
       </div>
       <div>
+        <h4>Chính sách & hỗ trợ</h4>
+        <ul>
+          <% policies.forEach(function (p) { %><li><a href="<%= p.href %>"><%= p.label %></a></li><% }) %>
+        </ul>
+      </div>
+      <div>
         <h4>Liên hệ</h4>
         <ul class="footer__contact">
           <li><%- icon('pin') %><span><%= company.address %></span></li>
@@ -49,6 +55,18 @@
           <li><%- icon('mail') %><a href="mailto:<%= s.email %>"><%= s.email %></a></li>
           <li><%- icon('clock') %><span>T2–T6: 8:00–17:00 · T7: 8:00–12:00</span></li>
         </ul>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <div>
+        <strong><%= company.legalName %></strong>
+        <p>Mã số doanh nghiệp: <%= company.taxCode %>. <%= company.legal.registration %>.<br>
+        Trụ sở: <%= company.legal.address %>.<br>
+        Điện thoại: <a href="tel:<%= h.phoneTel(company.legal.phone) %>"><%= h.phoneDisplay(company.legal.phone) %></a> · Email: <a href="mailto:<%= company.legal.email %>"><%= company.legal.email %></a></p>
+      </div>
+      <div class="footer__moit">
+        <h4>Chứng nhận</h4>
+        <a href="<%= company.legal.moitUrl %>" target="_blank" rel="noopener nofollow"><img src="/img/bo-cong-thuong/da-thong-bao.png" alt="Đã thông báo Bộ Công Thương – xem xác nhận trên online.gov.vn" width="184" height="69" loading="lazy"></a>
       </div>
     </div>
     <div class="footer__bottom">

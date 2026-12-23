@@ -7,6 +7,7 @@ const config = require('./src/config');
 const { seed } = require('./src/seed');
 const helpers = require('./src/lib/helpers');
 const company = require('./src/data/company');
+const policies = require('./src/data/policies');
 const catalog = require('./src/lib/catalog');
 const media = require('./src/lib/media');
 const offer = require('./src/lib/offer');
@@ -135,6 +136,7 @@ app.use((req, res, next) => {
   res.locals.icon = (name, cls = '') => `<svg class="icon ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   res.locals.flag = flagUrl;
   res.locals.company = company;
+  res.locals.policies = policies;
   res.locals.settings = helpers.getSettings();
   res.locals.siteUrl = config.siteUrl;
   res.locals.path = req.path;

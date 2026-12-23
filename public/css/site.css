@@ -455,6 +455,8 @@ a.chip:hover, a.chip.is-active { background: var(--navy); color: #fff; }
 .footer__bottom { margin-top: 24px; padding: 20px 0 28px; border-top: 1px solid rgba(255,255,255,.08); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: .85rem; }
 .footer__disclaimer { font-size: .82rem; color: #7f98ad; max-width: 760px; }
 @media (max-width: 1100px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
+/* Chừa chỗ cho cụm nút liên hệ nổi (.fab) để không che logo chứng nhận */
+@media (min-width: 781px) and (max-width: 1290px) { .footer__legal { padding-right: 84px; } }
 @media (max-width: 780px) { .footer__legal { flex-direction: column; align-items: flex-start; } }
 @media (max-width: 560px) { .footer__grid { grid-template-columns: 1fr; } .footer { padding-bottom: 70px; } }
 

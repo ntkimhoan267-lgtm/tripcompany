@@ -5,7 +5,7 @@
   const desc = m.description || 'TRIP – Dịch vụ Visa, Dịch thuật công chứng và Du lịch trọn gói tại Đà Nẵng.';
   // Đường dẫn chuẩn không có "/" cuối: /blog/abc/ và /blog/abc là cùng một trang
   const canonical = siteUrl + (path.length > 1 ? path.replace(/\/+$/, '') : path);
-  const ogImage = m.image ? (m.image.startsWith('http') ? m.image : siteUrl + m.image) : siteUrl + '/img/og-image.jpg';
+  const ogImage = m.image ? (m.image.startsWith('http') ? m.image : siteUrl + m.image) : siteUrl + company.ogImage;
   const s = settings;
   const isActive = (p) => (p === '/' ? path === '/' : path.startsWith(p)) ? 'is-active' : '';
 %><!doctype html>
@@ -42,7 +42,7 @@
     alternateName: 'TRIP',
     url: siteUrl,
     logo: siteUrl + '/img/logo-icon.png',
-    image: siteUrl + '/img/og-image.jpg',
+    image: siteUrl + company.ogImage,
     telephone: s.hotline,
     email: s.email,
     taxID: company.taxCode,

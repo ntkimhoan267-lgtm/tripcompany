@@ -1,6 +1,8 @@
 // Thông tin công ty — nguồn: [TRIP] BẢNG BÁO GIÁ DỊCH VỤ, tripdn.com, xác nhận của TRIP.
 // Các giá trị liên hệ (hotline, Facebook...) có thể ghi đè trong Dashboard > Cài đặt.
 module.exports = {
+  // Ảnh hiện khi chia sẻ link lên Facebook/Zalo (có in giờ làm việc và hotline). Đổi ảnh thì tăng ?v= để các nơi này tải ảnh mới
+  ogImage: '/img/og-image.jpg?v=2',
   brand: 'TRIP',
   legalName: 'Công ty TNHH Dịch thuật và Dịch vụ Du lịch TRIP',
   taxCode: '0402222965',

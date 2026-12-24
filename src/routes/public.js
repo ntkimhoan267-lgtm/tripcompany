@@ -192,7 +192,7 @@ router.get('/blog/:slug', (req, res, next) => {
   const faq = parseFaq(post.faq).map((f) => { const fh = renderMarkdown(f.a); return { q: f.q, html: fh, text: htmlText(fh) }; });
   const layout = Object.hasOwn(LAYOUTS, post.layout) ? post.layout : 'classic';
   const url = `${config.siteUrl}/blog/${post.slug}`;
-  const image = post.cover ? (post.cover.startsWith('http') ? post.cover : config.siteUrl + post.cover) : `${config.siteUrl}/img/og-image.jpg`;
+  const image = post.cover ? (post.cover.startsWith('http') ? post.cover : config.siteUrl + post.cover) : `${config.siteUrl}${company.ogImage}`;
   const description = post.meta_desc || post.excerpt || '';
   const author = post.author || 'Đội ngũ TRIP';
   // Tên nhóm / công ty ("Đội ngũ…", "…TRIP") là Organization; tên một người là Person

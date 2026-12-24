@@ -30,7 +30,7 @@ Toàn bộ giao diện bằng **tiếng Việt có dấu**.
 | Email | triptranslate.com@gmail.com |
 | Hotline Visa & Tour | 0931.918.413 (Phạm Minh Trí), đồng thời là số Zalo |
 | Hotline Dịch thuật | 0768.141.862 (Phạm Trang) |
-| Fanpage | https://www.facebook.com/tripdn.com2024/ · Messenger: https://m.me/triptranslate |
+| Fanpage | https://www.facebook.com/tripdn.com2024/ · Messenger: https://m.me/tripdn.com2024 |
 | Giờ làm việc | Thứ 2 – Thứ 6: 08:00 – 17:00 · Thứ 7: 08:00 – 12:00 |
 
 **Tư vấn viên theo mảng** (hiển thị ở khung "Gọi trực tiếp" trên từng trang dịch vụ):

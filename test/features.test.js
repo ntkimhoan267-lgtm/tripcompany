@@ -511,19 +511,19 @@ test('đổi hotline: thay số cũ trong cài đặt, bài viết, tour đã c�
   }
 });
 
-test('đổi link fanpage: cài đặt và bài viết cũ sang trang mới, giữ link Messenger', async () => {
+test('đổi link fanpage và Messenger: cài đặt và bài viết cũ sang trang mới', async () => {
   const db = require('../src/db');
   const { setSettings, getSettings } = require('../src/lib/helpers');
   const post = db.prepare('SELECT id, content FROM posts LIMIT 1').get();
-  db.prepare("DELETE FROM settings WHERE key = 'fanpage_tripdn_v1'").run();
-  setSettings({ facebook: 'https://www.facebook.com/triptranslate/' });
+  db.prepare("DELETE FROM settings WHERE key IN ('fanpage_tripdn_v1', 'messenger_tripdn_v1')").run();
+  setSettings({ facebook: 'https://www.facebook.com/triptranslate/', messenger: 'https://m.me/triptranslate' });
   db.prepare('UPDATE posts SET content = ? WHERE id = ?').run('https://www.facebook.com/triptranslate, https://facebook.com/triptranslate/ https://m.me/triptranslate triptranslate.com@gmail.com', post.id);
   require('../src/seed').seed();
   setSettings({});
   assert.equal(getSettings().facebook, 'https://www.facebook.com/tripdn.com2024/');
-  assert.equal(getSettings().messenger, 'https://m.me/triptranslate');
-  assert.equal(db.prepare('SELECT content FROM posts WHERE id = ?').get(post.id).content, 'https://www.facebook.com/tripdn.com2024, https://facebook.com/tripdn.com2024/ https://m.me/triptranslate triptranslate.com@gmail.com');
+  assert.equal(getSettings().messenger, 'https://m.me/tripdn.com2024');
+  assert.equal(db.prepare('SELECT content FROM posts WHERE id = ?').get(post.id).content, 'https://www.facebook.com/tripdn.com2024, https://facebook.com/tripdn.com2024/ https://m.me/tripdn.com2024 triptranslate.com@gmail.com');
   db.prepare('UPDATE posts SET content = ? WHERE id = ?').run(post.content, post.id);
-  for (const u of ['/', '/lien-he', '/gioi-thieu']) assert.doesNotMatch(await text(u), /facebook\.com\/triptranslate/, u);
+  for (const u of ['/', '/lien-he', '/gioi-thieu']) assert.doesNotMatch(await text(u), /(facebook\.com|m\.me)\/triptranslate/, u);
   assert.match(await text('/gioi-thieu'), />facebook\.com\/tripdn\.com2024</);
 });

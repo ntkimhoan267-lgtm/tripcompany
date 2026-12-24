@@ -9,7 +9,7 @@ const DEFAULT_SETTINGS = {
   hotline_translation: company.hotlines[1].phone,
   zalo: company.hotlines[0].phone,
   facebook: company.facebook,
-  messenger: 'https://m.me/triptranslate',
+  messenger: 'https://m.me/tripdn.com2024',
   email: company.email,
   // Video giới thiệu đầy đủ (phát khi bấm "Xem video"): file mp4, link YouTube hoặc link Google Drive
   hero_video: '/media/trip-intro.mp4',
@@ -245,8 +245,9 @@ function seedArticles() {
 // Dashboard nên thay cả trong database, 1 lần. Giữ nguyên kiểu viết (có chấm, có cách, +84) và ngày cập nhật bài.
 // Không đụng tới dữ liệu của khách (leads, subscribers, reviews) và bản tin đã gửi.
 const swapHotline = (v) => v.replace(/(?<!\d)(\+?84|0)([ .-]?)935([ .-]?)191([ .-]?)394(?!\d)/g, '$1$2931$3918$4413');
-// Đổi link fanpage (12/2026). Chỉ link trang Facebook, không đổi link Messenger (m.me)
+// Đổi link fanpage và Messenger (12/2026)
 const swapFanpage = (v) => v.replace(/(facebook\.com\/)triptranslate(?![\w.])/gi, '$1tripdn.com2024');
+const swapMessenger = (v) => v.replace(/(m\.me\/)triptranslate(?![\w.])/gi, '$1tripdn.com2024');
 // Thay chữ trong cài đặt, bài viết, tour: 1 lần cho mỗi flag (sau đó admin sửa trong Dashboard thì không bị ghi đè)
 function migrateText(flag, swap) {
   if (db.prepare('SELECT 1 FROM settings WHERE key = ?').get(flag)) return;
@@ -276,6 +277,7 @@ function seed() {
   seedArticles();
   migrateText('hotline_0931918413_v1', swapHotline);
   migrateText('fanpage_tripdn_v1', swapFanpage);
+  migrateText('messenger_tripdn_v1', swapMessenger);
 }
 
 module.exports = { seed, DEFAULT_SETTINGS };

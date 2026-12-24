@@ -9,7 +9,7 @@ const minPrice = (rows, key = 'price') => {
   return list.length ? Math.min(...list) : null;
 };
 
-// 0935191394 -> 0935.191.394
+// 0931918413 -> 0931.918.413
 const phoneDisplay = (p) => String(p || '').replace(/\D/g, '').replace(/^(\d{4})(\d{3})(\d{3,4})$/, '$1.$2.$3');
 const phoneTel = (p) => String(p || '').replace(/[^\d+]/g, '');
 

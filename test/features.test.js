@@ -480,3 +480,33 @@ test('chú thích giá USD, giờ làm việc và câu bảo mật trên form kh
   }
   assert.match(await text('/lien-he'), /"openingHours":\["Mo-Fr 08:00-11:30","Mo-Fr 13:30-17:00","Sa 08:00-11:30"\]/);
 });
+
+test('đổi hotline: thay số cũ trong cài đặt, bài viết, tour đã có; giữ nguyên dữ liệu khách và chỉ chạy 1 lần', async () => {
+  const db = require('../src/db');
+  const { seed } = require('../src/seed');
+  const { setSettings, getSettings } = require('../src/lib/helpers');
+  const post = db.prepare('SELECT id, content, updated_at FROM posts LIMIT 1').get();
+  const lead = db.prepare("INSERT INTO leads (name, phone, service) VALUES ('Khách số cũ', '0935191394', 'Khác')").run().lastInsertRowid;
+  db.prepare("DELETE FROM settings WHERE key = 'hotline_0931918413_v1'").run();
+  setSettings({ hotline: '0935191394', zalo: '0935191394', hotline_translation: '0768141862' });
+  db.prepare('UPDATE posts SET content = ? WHERE id = ?').run('[0935.191.394](tel:0935191394) 0935 191 394 +84935191394 10935191394 0935182687', post.id);
+  seed();
+  setSettings({}); // bỏ cache
+  const s = getSettings();
+  assert.deepEqual([s.hotline, s.zalo, s.hotline_translation], ['0931918413', '0931918413', '0768141862']);
+  const after1 = db.prepare('SELECT content, updated_at FROM posts WHERE id = ?').get(post.id);
+  assert.equal(after1.content, '[0931.918.413](tel:0931918413) 0931 918 413 +84931918413 10935191394 0935182687');
+  assert.equal(after1.updated_at, post.updated_at);
+  assert.equal(db.prepare('SELECT phone FROM leads WHERE id = ?').get(lead).phone, '0935191394');
+  setSettings({ hotline: '0935191394' });
+  seed(); setSettings({});
+  assert.equal(getSettings().hotline, '0935191394'); // admin tự đổi lại thì không bị ghi đè
+  setSettings({ hotline: '0931918413' });
+  db.prepare('DELETE FROM leads WHERE id = ?').run(lead);
+  db.prepare('UPDATE posts SET content = ? WHERE id = ?').run(post.content, post.id);
+  for (const u of ['/', '/lien-he', '/gioi-thieu', '/visa/han-quoc', '/dich-vu/thue-xe', '/chinh-sach/ho-tro-truc-tuyen', '/chinh-sach/chinh-sach-bao-mat']) {
+    const html = await text(u);
+    assert.doesNotMatch(html, /935[ .]?191[ .]?394/, u);
+    assert.match(html, /tel:0931918413/, u);
+  }
+});

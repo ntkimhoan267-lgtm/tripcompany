@@ -241,9 +241,38 @@ function seedArticles() {
   }
 }
 
+// TRIP đổi hotline 0935191394 -> 0931918413 (12/2026). Số cũ còn nằm trong Cài đặt và bài viết / tour đã nhập trong
+// Dashboard nên thay cả trong database, 1 lần. Giữ nguyên kiểu viết (có chấm, có cách, +84) và ngày cập nhật bài.
+// Không đụng tới dữ liệu của khách (leads, subscribers, reviews) và bản tin đã gửi.
+const swapHotline = (v) => v.replace(/(?<!\d)(\+?84|0)([ .-]?)935([ .-]?)191([ .-]?)394(?!\d)/g, '$1$2931$3918$4413');
+function migrateHotline() {
+  const flag = 'hotline_0931918413_v1';
+  if (db.prepare('SELECT 1 FROM settings WHERE key = ?').get(flag)) return;
+  const targets = {
+    settings: ['key', ['value']],
+    posts: ['id', ['title', 'excerpt', 'content', 'seo_title', 'meta_desc', 'faq']],
+    tours: ['id', ['title', 'highlights', 'itinerary']],
+  };
+  db.exec('BEGIN');
+  try {
+    for (const [table, [id, cols]] of Object.entries(targets)) {
+      for (const row of db.prepare(`SELECT ${[id, ...cols].join(', ')} FROM ${table}`).all()) {
+        for (const c of cols) {
+          if (typeof row[c] !== 'string') continue;
+          const next = swapHotline(row[c]);
+          if (next !== row[c]) db.prepare(`UPDATE ${table} SET ${c} = ? WHERE ${id} = ?`).run(next, row[id]);
+        }
+      }
+    }
+    db.prepare("INSERT INTO settings (key, value) VALUES (?, datetime('now'))").run(flag);
+    db.exec('COMMIT');
+  } catch (e) { db.exec('ROLLBACK'); throw e; }
+}
+
 function seed() {
   seedBase();
   seedArticles();
+  migrateHotline();
 }
 
 module.exports = { seed, DEFAULT_SETTINGS };

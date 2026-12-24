@@ -28,13 +28,13 @@ Toàn bộ giao diện bằng **tiếng Việt có dấu**.
 | Địa chỉ | Phòng 406, Tầng 4, 35 Cao Thắng, Hải Châu, Đà Nẵng |
 | Tên miền | tripdn.com |
 | Email | triptranslate.com@gmail.com |
-| Hotline Visa & Tour | 0935.191.394 (Phạm Minh Trí), đồng thời là số Zalo |
+| Hotline Visa & Tour | 0931.918.413 (Phạm Minh Trí), đồng thời là số Zalo |
 | Hotline Dịch thuật | 0768.141.862 (Phạm Trang) |
 | Fanpage | https://www.facebook.com/triptranslate/ · Messenger: https://m.me/triptranslate |
 | Giờ làm việc | Thứ 2 – Thứ 6: 08:00 – 17:00 · Thứ 7: 08:00 – 12:00 |
 
 **Tư vấn viên theo mảng** (hiển thị ở khung "Gọi trực tiếp" trên từng trang dịch vụ):
-- Visa: Phạm Minh Trí 0935191394 · Lê Kim Ngọc Nhi 0886933786 · Lâm Thị Yến Nhị 0971712254
+- Visa: Phạm Minh Trí 0931918413 · Lê Kim Ngọc Nhi 0886933786 · Lâm Thị Yến Nhị 0971712254
 - Dịch thuật: Phạm Trang 0768141862 · Lâm Thị Yến Nhị 0971712254
 - Hộ chiếu: Phan Sỹ Nhật Anh 0935182687
 - Vé máy bay: Lâm Thị Yến Nhị · Xe: Phạm Minh Trí, Phan Sỹ Nhật Anh · Tour: Phạm Minh Trí · Khác: Phạm Trang

@@ -5,7 +5,7 @@
 - **Địa chỉ trụ sở chính:** 35 Cao Thắng, Phường Hải Châu, Thành phố Đà Nẵng, Việt Nam
 - **Địa chỉ văn phòng giao dịch / tiếp nhận yêu cầu:** 35 Cao Thắng, Phường Hải Châu, Thành phố Đà Nẵng, Việt Nam
 - **Người đại diện theo pháp luật:** PHẠM THỊ TRANG (Chức danh: Giám đốc)
-- **Hotline:** 0935191394
+- **Hotline:** 0931918413
 - **Email:** triptranslate.com@gmail.com
 - **Website:** https://tripdn.com/
 
@@ -29,7 +29,7 @@ Dữ liệu cá nhân của khách hàng sẽ được lưu trữ trên hệ th�
 
 Khách hàng có quyền yêu cầu kiểm tra, cập nhật, điều chỉnh hoặc hủy bỏ thông tin cá nhân của mình thông qua đầu mối tiếp nhận yêu cầu liên quan đến dữ liệu cá nhân:
 
-- **Hotline:** 0935191394
+- **Hotline:** 0931918413
 - **Email:** triptranslate.com@gmail.com
 - **Địa chỉ tiếp nhận trực tiếp:** 35 Cao Thắng, Phường Hải Châu, Thành phố Đà Nẵng, Việt Nam
 

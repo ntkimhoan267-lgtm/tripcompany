@@ -76,7 +76,7 @@ router.post('/leads', (req, res) => {
 
   const errors = {};
   if (name.length < 2) errors.name = 'Vui lòng nhập họ tên.';
-  if (!isValidVnPhone(phone)) errors.phone = 'Số điện thoại chưa đúng (VD: 0935 191 394).';
+  if (!isValidVnPhone(phone)) errors.phone = 'Số điện thoại chưa đúng (VD: 0931 918 413).';
   if (!leadServiceOptions.includes(service)) errors.service = 'Vui lòng chọn dịch vụ cần tư vấn.';
   if (Object.keys(errors).length) return reply(req, res, 400, { ok: false, errors });
 
@@ -157,7 +157,7 @@ router.post('/offer', offerLimiter, (req, res) => {
       db.prepare("UPDATE subscribers SET status = 'active' WHERE id = ?").run(existing.id);
     }
   } else {
-    return reply(req, res, 400, { ok: false, errors: { contact: 'Vui lòng nhập số điện thoại (VD: 0935 191 394) hoặc Gmail hợp lệ.' } });
+    return reply(req, res, 400, { ok: false, errors: { contact: 'Vui lòng nhập số điện thoại (VD: 0931 918 413) hoặc Gmail hợp lệ.' } });
   }
   setOfferCookie(res);
   reply(req, res, 200, { ok: true, message: OFFER_OK });

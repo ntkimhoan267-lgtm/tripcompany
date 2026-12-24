@@ -205,7 +205,7 @@
       var nameField = $('[name="name"]', form);
       if (nameField && nameField.required && String(data.name || '').trim().length < 2) errs.name = 'Vui lòng nhập họ tên.';
       var phoneField = $('[name="phone"]', form);
-      if (phoneField && (phoneField.required || data.phone) && !/^(0|\+?84)(3|5|7|8|9)\d{8}$/.test(String(data.phone || '').replace(/[\s.\-()]/g, ''))) errs.phone = 'Số điện thoại chưa đúng (VD: 0935 191 394).';
+      if (phoneField && (phoneField.required || data.phone) && !/^(0|\+?84)(3|5|7|8|9)\d{8}$/.test(String(data.phone || '').replace(/[\s.\-()]/g, ''))) errs.phone = 'Số điện thoại chưa đúng (VD: 0931 918 413).';
       var svcField = $('[name="service"]', form);
       if (svcField && svcField.required && !data.service) errs.service = 'Vui lòng chọn dịch vụ.';
       if ('email' in data && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(String(data.email).trim())) errs.email = 'Email chưa đúng định dạng.';
@@ -214,7 +214,7 @@
         var c = String(data.contact || '').trim();
         var isPhone = /^(0|\+?84)(3|5|7|8|9)\d{8}$/.test(c.replace(/[\s.\-()]/g, ''));
         var isMail = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(c);
-        if (!isPhone && !isMail) errs.contact = 'Vui lòng nhập số điện thoại (VD: 0935 191 394) hoặc Gmail hợp lệ.';
+        if (!isPhone && !isMail) errs.contact = 'Vui lòng nhập số điện thoại (VD: 0931 918 413) hoặc Gmail hợp lệ.';
       }
       // Form đánh giá: phải tự chọn số sao (không chọn sẵn) và viết đủ dài (giống kiểm tra phía máy chủ)
       if ($('[name="rating"]', form) && !data.rating) errs.rating = 'Vui lòng chọn số sao.';

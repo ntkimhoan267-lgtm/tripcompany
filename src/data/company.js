@@ -13,7 +13,7 @@ module.exports = {
   legal: {
     address: 'Số 35 Cao Thắng, Phường Hải Châu, Thành phố Đà Nẵng, Việt Nam',
     registration: 'Đăng ký lần đầu ngày 30/01/2024, thay đổi lần thứ 2 ngày 09/04/2026 tại Phòng Doanh nghiệp và Đăng ký kinh doanh – Sở Tài chính Thành phố Đà Nẵng',
-    phone: '0935191394',
+    phone: '0931918413',
     email: 'triptranslate.com@gmail.com',
     // Trang xác nhận của Bộ Công Thương dành riêng cho tripdn.com (logo ở chân trang dẫn tới đây)
     moitUrl: 'https://online.gov.vn/nen-tang/ee185ab6-0266-41ae-bdce-10e802083fa6',
@@ -36,13 +36,13 @@ module.exports = {
     { value: 98, suffix: '%', label: 'Tỉ lệ đậu visa' },
   ],
   hotlines: [
-    { label: 'Visa & Tour', name: 'Phạm Minh Trí', phone: '0935191394' },
+    { label: 'Visa & Tour', name: 'Phạm Minh Trí', phone: '0931918413' },
     { label: 'Dịch thuật', name: 'Phạm Trang', phone: '0768141862' },
   ],
   // Tư vấn viên theo mảng (hiển thị trên trang dịch vụ tương ứng)
   consultants: {
     visa: [
-      { name: 'Phạm Minh Trí', phone: '0935191394' },
+      { name: 'Phạm Minh Trí', phone: '0931918413' },
       { name: 'Lê Kim Ngọc Nhi', phone: '0886933786' },
       { name: 'Lâm Thị Yến Nhị', phone: '0971712254' },
     ],
@@ -53,10 +53,10 @@ module.exports = {
     passport: [{ name: 'Phan Sỹ Nhật Anh', phone: '0935182687' }],
     flight: [{ name: 'Lâm Thị Yến Nhị', phone: '0971712254' }],
     car: [
-      { name: 'Phạm Minh Trí', phone: '0935191394' },
+      { name: 'Phạm Minh Trí', phone: '0931918413' },
       { name: 'Phan Sỹ Nhật Anh', phone: '0935182687' },
     ],
-    tour: [{ name: 'Phạm Minh Trí', phone: '0935191394' }],
+    tour: [{ name: 'Phạm Minh Trí', phone: '0931918413' }],
     other: [{ name: 'Phạm Trang', phone: '0768141862' }],
   },
 };

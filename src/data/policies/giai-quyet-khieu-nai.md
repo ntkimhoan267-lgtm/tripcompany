@@ -2,7 +2,7 @@
 
 Mọi phản ánh, yêu cầu hỗ trợ hoặc khiếu nại liên quan đến chất lượng dịch vụ, giao dịch và bảo vệ dữ liệu cá nhân của CÔNG TY TNHH DỊCH THUẬT VÀ DỊCH VỤ DU LỊCH TRIP được tiếp nhận qua các kênh chính thức sau:
 
-- **Hotline trực tiếp:** 0935191394
+- **Hotline trực tiếp:** 0931918413
 - **Thư điện tử (Email):** triptranslate.com@gmail.com
 - **Website:** https://tripdn.com/
 - **Văn phòng tiếp nhận trực tiếp:** 35 Cao Thắng, Phường Hải Châu, Thành phố Đà Nẵng, Việt Nam

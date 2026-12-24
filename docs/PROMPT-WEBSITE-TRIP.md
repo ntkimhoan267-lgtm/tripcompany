@@ -19,7 +19,7 @@
 | Giờ làm việc | T2–T6: 08:00–17:00 · T7: 08:00–12:00 |
 
 **Tư vấn viên theo mảng** (công khai trên bảng giá gửi khách):
-- **Visa:** Lê Kim Ngọc Nhi 0886.933.786, Phạm Minh Trí 0935.191.394, Lâm Thị Yến Nhị 0971.712.254
+- **Visa:** Lê Kim Ngọc Nhi 0886.933.786, Phạm Minh Trí 0931.918.413, Lâm Thị Yến Nhị 0971.712.254
 - **Dịch thuật:** Phạm Trang 0768.141.862, Lâm Thị Yến Nhị 0971.712.254
 - **Hộ chiếu:** Phan Sỹ Nhật Anh 0935.182.687
 - **Thuê xe và tour:** Phạm Minh Trí, Phan Sỹ Nhật Anh

@@ -27,7 +27,7 @@ module.exports = {
   // Bản ngắn (đầu trang, chân trang, Liên hệ) và bản cho Google; giữ khớp với trang Hỗ trợ trực tuyến
   hoursShort: 'T2–T6 8:00–11:30, 13:30–17:00 · T7 8:00–11:30',
   openingHours: ['Mo-Fr 08:00-11:30', 'Mo-Fr 13:30-17:00', 'Sa 08:00-11:30'],
-  facebook: 'https://www.facebook.com/triptranslate/',
+  facebook: 'https://www.facebook.com/tripdn.com2024/',
   // Gmail nhận thông báo khách mới & được chia sẻ Google Sheet. Danh sách thật nằm trong google-apps-script/Code.gs;
   // ở đây chỉ dùng để hiển thị và gửi thử bản tin.
   notifyEmails: ['ntkimhoan267@gmail.com', 'triptranslate.com@gmail.com'],

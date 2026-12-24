@@ -77,7 +77,7 @@
           <li><%- icon('check-circle') %><span><strong>Mã số thuế:</strong> <%= company.taxCode %></span></li>
           <li><%- icon('check-circle') %><span><strong>Văn phòng:</strong> <%= company.address %></span></li>
           <li><%- icon('check-circle') %><span><strong>Email:</strong> <%= settings.email %></span></li>
-          <li><%- icon('check-circle') %><span><strong>Fanpage:</strong> <a href="<%= settings.facebook %>" target="_blank" rel="noopener">facebook.com/triptranslate</a></span></li>
+          <li><%- icon('check-circle') %><span><strong>Fanpage:</strong> <a href="<%= settings.facebook %>" target="_blank" rel="noopener"><%= String(settings.facebook || '').replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '') %></a></span></li>
         </ul>
       </div>
       <div class="card reveal">

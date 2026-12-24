@@ -245,8 +245,10 @@ function seedArticles() {
 // Dashboard nên thay cả trong database, 1 lần. Giữ nguyên kiểu viết (có chấm, có cách, +84) và ngày cập nhật bài.
 // Không đụng tới dữ liệu của khách (leads, subscribers, reviews) và bản tin đã gửi.
 const swapHotline = (v) => v.replace(/(?<!\d)(\+?84|0)([ .-]?)935([ .-]?)191([ .-]?)394(?!\d)/g, '$1$2931$3918$4413');
-function migrateHotline() {
-  const flag = 'hotline_0931918413_v1';
+// Đổi link fanpage (12/2026). Chỉ link trang Facebook, không đổi link Messenger (m.me)
+const swapFanpage = (v) => v.replace(/(facebook\.com\/)triptranslate(?![\w.])/gi, '$1tripdn.com2024');
+// Thay chữ trong cài đặt, bài viết, tour: 1 lần cho mỗi flag (sau đó admin sửa trong Dashboard thì không bị ghi đè)
+function migrateText(flag, swap) {
   if (db.prepare('SELECT 1 FROM settings WHERE key = ?').get(flag)) return;
   const targets = {
     settings: ['key', ['value']],
@@ -259,7 +261,7 @@ function migrateHotline() {
       for (const row of db.prepare(`SELECT ${[id, ...cols].join(', ')} FROM ${table}`).all()) {
         for (const c of cols) {
           if (typeof row[c] !== 'string') continue;
-          const next = swapHotline(row[c]);
+          const next = swap(row[c]);
           if (next !== row[c]) db.prepare(`UPDATE ${table} SET ${c} = ? WHERE ${id} = ?`).run(next, row[id]);
         }
       }
@@ -272,7 +274,8 @@ function migrateHotline() {
 function seed() {
   seedBase();
   seedArticles();
-  migrateHotline();
+  migrateText('hotline_0931918413_v1', swapHotline);
+  migrateText('fanpage_tripdn_v1', swapFanpage);
 }
 
 module.exports = { seed, DEFAULT_SETTINGS };
